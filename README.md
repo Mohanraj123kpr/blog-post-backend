@@ -1,51 +1,71 @@
-# Blog Post Backend API
+# Blog Post Backend
 
-A FastAPI backend for managing blog posts with PostgreSQL database.
+A FastAPI backend for the blog post application with PostgreSQL database.
+
+## Features
+
+- **CRUD Operations** - Create, read, update, and delete blog posts
+- **Image Support** - Store image URLs for blog posts
+- **Tags System** - Categorize posts with tags
+- **Search Functionality** - Search posts by title, content, or author
+- **Tag Filtering** - Filter posts by specific tags
+- **PostgreSQL Database** - Reliable data storage
+- **CORS Support** - Frontend integration ready
 
 ## Setup
 
-1. Create and activate virtual environment:
-```bash
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-```
-
-2. Install dependencies:
+1. Install dependencies:
 ```bash
 pip install -r requirements.txt
 ```
 
-3. Setup PostgreSQL database and update `.env` file with your database credentials.
+2. Set up environment variables in `.env`:
+```
+DATABASE_URL=postgresql://username:password@localhost/blog_db
+```
 
-4. Create the database:
+3. Create the database:
 ```bash
 python create_db.py
 ```
 
-5. Run the application:
+4. Run the server:
 ```bash
 uvicorn main:app --reload
 ```
 
 ## API Endpoints
 
-- `GET /` - Root endpoint
-- `POST /posts/` - Create a new blog post
-- `GET /posts/` - Get all blog posts (with pagination)
-- `GET /posts/{post_id}` - Get a specific blog post
-- `PUT /posts/{post_id}` - Update a blog post
-- `DELETE /posts/{post_id}` - Delete a blog post
-
-## API Documentation
-
-Visit `http://localhost:8000/docs` for interactive API documentation.
+- `GET /` - API status
+- `GET /posts/` - Get all posts (with optional search)
+- `GET /posts/{id}` - Get specific post
+- `POST /posts/` - Create new post
+- `PUT /posts/{id}` - Update post
+- `DELETE /posts/{id}` - Delete post
+- `GET /posts/tag/{tag}` - Get posts by tag
 
 ## Database Schema
 
-Blog posts contain:
-- id (auto-generated)
-- title
-- content
-- author
-- created_at (auto-generated)
-- updated_at (auto-updated)
+### BlogPost Model
+- `id` - Primary key
+- `title` - Post title (required)
+- `content` - Post content (required)
+- `author` - Author name (required)
+- `image_url` - Featured image URL (optional)
+- `excerpt` - Brief description (optional)
+- `tags` - Array of tags (optional)
+- `read_time` - Estimated reading time in minutes (optional)
+- `created_at` - Creation timestamp
+- `updated_at` - Last update timestamp
+
+## Admin Access
+
+Access the admin panel at: `http://localhost:4200/admin`
+
+This allows you to:
+- Create new blog posts
+- Edit existing posts
+- Delete posts
+- Manage all content
+
+The public interface only shows published posts without edit/delete options.
